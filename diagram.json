@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "author": "ChatGPT",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-pi-pico", "id": "pico", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -89.8,
+      "left": -172.8,
+      "attrs": { "color": "green", "label": "Train Arrival" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 140,
+      "left": -170,
+      "attrs": { "color": "blue", "label": "Train Passed" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": -80, "left": 260, "attrs": {} },
+    { "type": "wokwi-led", "id": "red1", "top": 40, "left": 250, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-led",
+      "id": "green1",
+      "top": 120,
+      "left": 250,
+      "attrs": { "color": "green" }
+    },
+    { "type": "wokwi-buzzer", "id": "buzz1", "top": 200, "left": 250, "attrs": {} },
+    { "type": "wokwi-resistor", "id": "r1", "top": 40, "left": 180, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 120, "left": 180, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "btn1:1.l", "pico:GP15", "green", [ "h0" ] ],
+    [ "btn1:2.l", "pico:GND.1", "black", [ "h0" ] ],
+    [ "btn2:1.l", "pico:GP14", "blue", [ "h0" ] ],
+    [ "btn2:2.l", "pico:GND.2", "black", [ "h0" ] ],
+    [ "servo1:PWM", "pico:GP16", "orange", [ "h0" ] ],
+    [ "servo1:V+", "pico:VBUS", "red", [ "v0" ] ],
+    [ "servo1:GND", "pico:GND.3", "black", [ "v0" ] ],
+    [ "pico:GP17", "r1:1", "red", [ "h0" ] ],
+    [ "r1:2", "red1:A", "red", [ "h0" ] ],
+    [ "red1:C", "pico:GND.4", "black", [ "v0" ] ],
+    [ "pico:GP18", "r2:1", "green", [ "h0" ] ],
+    [ "r2:2", "green1:A", "green", [ "h0" ] ],
+    [ "green1:C", "pico:GND.5", "black", [ "v0" ] ],
+    [ "buzz1:1", "pico:GP19", "purple", [ "h0" ] ],
+    [ "buzz1:2", "pico:GND.6", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
